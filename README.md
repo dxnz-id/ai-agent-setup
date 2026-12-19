@@ -55,6 +55,7 @@ If your agent is in this table, skip section 2.
 | unslop | [heydamir/unslop](https://github.com/heydamir/unslop) | see block below |
 | awwwards | [juliobsz/skills](https://github.com/juliobsz/skills) (`awwwards`) | see block below |
 | jury | [juliobsz/skills](https://github.com/juliobsz/skills) (`jury`) | see block below |
+| apple-hig | [justinwetch/HIGAgentSkills](https://github.com/justinwetch/HIGAgentSkills) | `git clone --depth 1 https://github.com/justinwetch/HIGAgentSkills.git ~/.agents/skills/apple-hig` |
 
 ### Skill packs
 
@@ -168,6 +169,8 @@ The Emil pack is web-only. `animate-expo`, `ask-sonner`, and `write-swift` are i
 `unslop` is CC BY 4.0, so keep its attribution. Live-site snapshots and story videos need Playwright, Chromium, and ffmpeg; the code audit works without them, and the browser parts do not run on Termux.
 
 `awwwards` and `jury` need Node 20 or newer for their scripts, plus Playwright and Chromium for screenshots and QA. `jury` also uses axe-core. On Termux the browser checks do not run. Both are MIT.
+
+`apple-hig` needs Python 3.10+ for its routing helper and enforce mode; the rest is file-only. Its description is broad ("any digital interface"), so it may load alongside web design skills — ask for it by name when you do not want the full HIG corpus. The bundled `/duo` command is a Claude/Codex-style slash command; in OpenCode and Antigravity, ask for the Duo workflow in plain words. The HIG text itself remains Apple's; only the repo's code is MIT.
 
 Verify:
 
