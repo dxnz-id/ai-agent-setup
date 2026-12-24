@@ -55,7 +55,7 @@ Detect installed agents first: opencode, claude, codex, agy, or the app's config
    - List: install missing skills with the commands in README.md section 1. Report extra folders. Delete an extra folder only after explicit confirmation.
    - Upstream: update installed skills and tools. Copied skill: remove the old folder after approval, then re-run its clone and copy step. Cloned skill: git -C ~/.agents/skills/<name> pull --ff-only. Curl skill: download the file again. Plugin or tool: show the per-agent command from README.md section 3 and wait for confirmation.
    - Both: run list, then upstream.
-   Never vendor skill files into the repo.
+   Never vendor upstream skill files into the repo.
 7. Verify every installed skill has SKILL.md, including nested skills such as humanizer-id/jurnal, and every symlink for an installed agent points into ~/.agents/skills.
 8. Write ~/.agents/skills/.sync-state:
    last_sync=<ISO 8601 timestamp with timezone>

@@ -1,6 +1,6 @@
 # ai-agent-setup
 
-A reusable AI coding agent setup for new devices. `README.md` is the human guide: the list of plugins, skills, sources, and install commands. `PROMPTS.md` holds the standardized prompts agents use to install, sync, and extend the setup. No vendored skill files, no installer script.
+A reusable AI coding agent setup for new devices. `README.md` is the human guide: the list of plugins, skills, sources, and install commands. `PROMPTS.md` holds the standardized prompts agents use to install, sync, and extend the setup. No vendored upstream skill files (only this repo's own skills in `skills/`), no installer script.
 
 Principles:
 
@@ -56,6 +56,7 @@ If your agent is in this table, skip section 2.
 | awwwards | [juliobsz/skills](https://github.com/juliobsz/skills) (`awwwards`) | see block below |
 | jury | [juliobsz/skills](https://github.com/juliobsz/skills) (`jury`) | see block below |
 | apple-hig | [justinwetch/HIGAgentSkills](https://github.com/justinwetch/HIGAgentSkills) | `git clone --depth 1 https://github.com/justinwetch/HIGAgentSkills.git ~/.agents/skills/apple-hig` |
+| ux-laws | this repo (`skills/ux-laws`) | see block below |
 
 ### Skill packs
 
@@ -116,6 +117,11 @@ git clone --depth 1 https://github.com/juliobsz/skills.git "$tmp/juliobsz-skills
 mkdir -p ~/.agents/skills/awwwards ~/.agents/skills/jury
 cp -r "$tmp/juliobsz-skills/awwwards/." ~/.agents/skills/awwwards/
 cp -r "$tmp/juliobsz-skills/jury/." ~/.agents/skills/jury/
+
+# ux-laws: maintained in this repo
+git clone --depth 1 https://github.com/dxnz-id/ai-agent-setup.git "$tmp/ai-agent-setup"
+mkdir -p ~/.agents/skills/ux-laws
+cp -r "$tmp/ai-agent-setup/skills/ux-laws/." ~/.agents/skills/ux-laws/
 
 # motion-graphics
 mkdir -p ~/.agents/skills/motion-graphics
@@ -354,7 +360,7 @@ If a skill does not appear: make sure the folder contains `SKILL.md` (not `skill
 
 - Installer script: every command is run manually from the README.
 - Version pins: repos always track the latest version.
-- Vendored skill files: each upstream repo remains the source of truth.
+- Vendored upstream skill files: each upstream repo remains the source of truth. `skills/` holds only skills that have no upstream of their own.
 - Sync state: `~/.agents/skills/.sync-state` is per machine, not committed.
 
 The trade-off: a new device needs a few copy-paste blocks, and this README can go stale if agent paths or commands change. If that becomes too tedious, add an `install.sh` to this repo.
